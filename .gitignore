@@ -14,6 +14,3 @@ dist/
 *.log
 .vscode/
 .idea/
-
-# Local test uploads
-Burger and Fries.jpeg

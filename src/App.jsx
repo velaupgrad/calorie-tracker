@@ -41,6 +41,17 @@ export default function App() {
     saveSettings(settings);
   }, [settings]);
 
+  // Sync entries and goals to local data/nutrilens-data.json for the scheduled email automation
+  useEffect(() => {
+    fetch('/api/data', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ entries, settings }),
+    }).catch(() => {
+      // Ignore when running outside Vite dev server (e.g. static build)
+    });
+  }, [entries, settings]);
+
   const handleOpenLogModal = (tab = 'photo', meal = getDefaultMealForTime()) => {
     setLogModal({ open: true, tab, meal });
   };
